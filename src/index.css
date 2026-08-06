@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Mukta', sans-serif;
+    background-color: #FDFBF7;
+    color: #051833;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  ::selection {
+    background-color: rgba(223, 171, 38, 0.3);
+    color: #051833;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+  }
+}
+
+@layer components {
+  /* Ornate side pillar border background effect (Radha Keli Kunj style) */
+  .side-ornate-border {
+    position: relative;
+  }
+  .side-ornate-border::before,
+  .side-ornate-border::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 24px;
+    z-index: 5;
+    pointer-events: none;
+    background-repeat: repeat-y;
+    background-size: 24px auto;
+    opacity: 0.15;
+  }
+  .side-ornate-border::before {
+    left: 0;
+    background-image: radial-gradient(circle at 12px 12px, #DFAB26 3px, transparent 4px),
+                      linear-gradient(to bottom, #DFAB26 1px, transparent 1px);
+  }
+  .side-ornate-border::after {
+    right: 0;
+    background-image: radial-gradient(circle at 12px 12px, #DFAB26 3px, transparent 4px),
+                      linear-gradient(to bottom, #DFAB26 1px, transparent 1px);
+  }
+
+  /* Radha Keli Kunj Navy & Gold Header */
+  .navy-header-gradient {
+    background: linear-gradient(180deg, #072246 0%, #0a274c 100%);
+    border-bottom: 2px solid #DFAB26;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Decorative Rajasthani/Traditional border style */
+  .rajasthani-border-top {
+    position: relative;
+    border-top: 6px solid transparent;
+    border-image: repeating-linear-gradient(45deg, #DFAB26, #DFAB26 12px, #072246 12px, #072246 24px) 24;
+  }
+
+  .rajasthani-border-bottom {
+    position: relative;
+    border-bottom: 6px solid transparent;
+    border-image: repeating-linear-gradient(45deg, #DFAB26, #DFAB26 12px, #072246 12px, #072246 24px) 24;
+  }
+
+  /* Glassmorphism navy styling */
+  .glass-navy {
+    background: rgba(7, 34, 70, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(223, 171, 38, 0.3);
+  }
+
+  .glass-card {
+    background: rgba(253, 251, 247, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(223, 171, 38, 0.25);
+  }
+
+  /* Premium Golden Button Glow */
+  .btn-gold-glow {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .btn-gold-glow::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 30%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: rotate(45deg);
+    transition: all 0.5s ease-in-out;
+  }
+
+  .btn-gold-glow:hover::after {
+    left: 150%;
+  }
+
+  .btn-gold-glow:hover {
+    box-shadow: 0 0 18px rgba(223, 171, 38, 0.7);
+  }
+
+  /* Traditional Card Badge Accent */
+  .gold-badge {
+    background: linear-gradient(135deg, #DFAB26 0%, #B8860B 100%);
+    color: #051833;
+    font-weight: 700;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FDFBF7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #072246;
+  border: 2px solid #DFAB26;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0d3261;
+}
+
+/* Traditional temple silhouette pattern for page section backgrounds */
+.bg-temple-pattern {
+  background-image: radial-gradient(rgba(223, 171, 38, 0.08) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+/* Print utilities for Aarti lyrics */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-area, .printable-area * {
+    visibility: visible;
+  }
+  .printable-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+

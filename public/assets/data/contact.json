@@ -1,0 +1,21 @@
+{
+  "phone": "+91 2928 222123",
+  "mobile": "+91 94141 85000",
+  "email": "info@shrilatiyalmatamandir.org",
+  "address": "श्री लटियाल माता मंदिर, किला रोड, मुख्य बाजार, फलोदी, राजस्थान - 342301",
+  "openingHours": {
+    "summer": "प्रातः 05:00 बजे से रात्रि 10:00 बजे तक",
+    "winter": "प्रातः 05:30 बजे से रात्रि 09:30 बजे तक"
+  },
+  "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3549.4975549042576!2d72.36195531505372!3d27.139634983029143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396ac44a30e84b8f%3A0xe54ef9ee0c367469!2sShree%20Latiyal%20Mataji%20Temple!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
+  "donation": {
+    "title": "मंदिर विकास एवं सेवा कार्यों हेतु दान",
+    "description": "श्री लटियाल माता मंदिर ट्रस्ट के माध्यम से संचालित होने वाली गौशाला, निःशुल्क भोजन शाला, चिकित्सा शिविरों एवं मंदिर के जीर्णोद्धार कार्यों में सहयोग के लिए आप अपनी श्रद्धा राशि सीधे बैंक खाते में जमा करा सकते हैं। मंदिर न्यास आयकर अधिनियम की धारा 80G के अंतर्गत कर छूट हेतु पंजीकृत है।",
+    "bankName": "भारतीय स्टेट बैंक (State Bank of India)",
+    "accountName": "श्री लटियाल माता मंदिर न्यास (Shri Latiyal Mata Mandir Trust)",
+    "accountNumber": "319401010005432",
+    "ifscCode": "SBIN0031182",
+    "branchName": "फलोदी शाखा (Phalodi Branch)",
+    "qrPlaceholder": "/assets/logo/donation_qr.png"
+  }
+}

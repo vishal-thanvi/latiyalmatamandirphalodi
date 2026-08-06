@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "श्री शिव कुमार बिस्सा",
+    "designation": "अध्यक्ष (Trust President)",
+    "photo": "/assets/gallery/images/member1.jpg",
+    "description": "मंदिर ट्रस्ट के प्रशासनिक कार्यों का कुशल नेतृत्व करते हुए मंदिर की परंपराओं और विकास कार्यों को आगे बढ़ा रहे हैं।"
+  },
+  {
+    "id": 2,
+    "name": "श्री रमेश चंद्र पुरोहित",
+    "designation": "उपाध्यक्ष (Vice President)",
+    "photo": "/assets/gallery/images/member2.jpg",
+    "description": "धार्मिक उत्सवों के आयोजन, सुरक्षा और सामाजिक सरोकारों के समन्वय का दायित्व संभाल रहे हैं।"
+  },
+  {
+    "id": 3,
+    "name": "श्री गोपाल कृष्ण बिस्सा",
+    "designation": "सचिव (General Secretary)",
+    "photo": "/assets/gallery/images/member3.jpg",
+    "description": "न्यास की बैठकों के संचालन, पत्राचार और दैनिक प्रशासनिक गतिविधियों के सुचारू क्रियान्वयन में समर्पित हैं।"
+  },
+  {
+    "id": 4,
+    "name": "श्री घनश्याम व्यास",
+    "designation": "कोषाध्यक्ष (Treasurer)",
+    "photo": "/assets/gallery/images/member4.jpg",
+    "description": "मंदिर के आय-व्यय, दान राशि के हिसाब और वित्तीय व्यवस्थाओं को पूर्ण पारदर्शिता के साथ प्रबंधित करते हैं।"
+  },
+  {
+    "id": 5,
+    "name": "श्री बालकृष्ण बिस्सा",
+    "designation": "मुख्य पुजारी (Chief Priest)",
+    "photo": "/assets/gallery/images/priest.jpg",
+    "description": "माता जी की नित्य पूजा, आरती, श्रृंगार और वैदिक अनुष्ठानों को विधि-विधान से संपन्न करवाते हैं।"
+  }
+]

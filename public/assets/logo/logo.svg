@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <!-- Radial gradient for golden border -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#AA7C11" />
+      <stop offset="20%" stop-color="#F3E5AB" />
+      <stop offset="40%" stop-color="#D4AF37" />
+      <stop offset="60%" stop-color="#FFDF73" />
+      <stop offset="80%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#AA7C11" />
+    </linearGradient>
+
+    <!-- Deep Maroon gradient for text background ring -->
+    <linearGradient id="maroonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A121F" />
+      <stop offset="50%" stop-color="#6B1D2F" />
+      <stop offset="100%" stop-color="#3A0E18" />
+    </linearGradient>
+
+    <!-- Clip path for the central deity image -->
+    <clipPath id="circleClip">
+      <circle cx="250" cy="250" r="125" />
+    </clipPath>
+
+    <!-- Paths for Text placement -->
+    <!-- Top Text Path (Clockwise from 9 to 3 o'clock) -->
+    <path id="topTextPath" d="M 75,250 A 175,175 0 0,1 425,250" fill="none" />
+    
+    <!-- Bottom Text Path (Clockwise from 3 to 9 o'clock) -->
+    <!-- Note: To prevent text from being upside down at the bottom, we draw it from left to right along the bottom arc -->
+    <path id="bottomTextPath" d="M 75,250 A 175,175 0 0,0 425,250" fill="none" />
+  </defs>
+
+  <!-- Outer Golden Border -->
+  <circle cx="250" cy="250" r="235" fill="none" stroke="url(#goldGrad)" stroke-width="8" />
+  <circle cx="250" cy="250" r="227" fill="none" stroke="#D4AF37" stroke-width="2" />
+
+  <!-- Main Ring (Deep Maroon) -->
+  <circle cx="250" cy="250" r="202" fill="url(#maroonGrad)" stroke="url(#goldGrad)" stroke-width="4" />
+
+  <!-- Inner Golden Ring -->
+  <circle cx="250" cy="250" r="148" fill="none" stroke="url(#goldGrad)" stroke-width="4" />
+  <circle cx="250" cy="250" r="144" fill="#6B1D2F" stroke="#D4AF37" stroke-width="1" />
+
+  <!-- Lotus Petal Design around the Center -->
+  <g id="lotus-petals">
+    <!-- 12 Lotus Petals around the center -->
+    <path d="M 250,105 C 240,120 240,140 250,145 C 260,140 260,120 250,105 Z" fill="url(#goldGrad)" transform="rotate(0, 250, 250)" />
+    <path d="M 250,105 C 240,120 240,140 250,145 C 260,140 260,120 250,105 Z" fill="url(#goldGrad)" transform="rotate(30, 250, 250)" />
+    <path d="M 250,105 C 240,120 240,140 250,145 C 260,140 260,120 250,105 Z" fill="url(#goldGrad)" transform="rotate(60, 250, 250)" />
+    <path d="M 250,105 C 240,120 240,140 250,145 C 260,140 260,120 250,105 Z" fill="url(#goldGrad)" transform="rotate(90, 250, 250)" />
+    <path d="M 250,105 C 240,120 240,140 250,145 C 260,140 260,120 250,105 Z" fill="url(#goldGrad)" transform="rotate(120, 250, 250)" />
+    <path d="M 250,105 C 240,120 240,140 250,145 C 260,140 260,120 250,105 Z" fill="url(#goldGrad)" transform="rotate(150, 250, 250)" />
+    <path d="M 250,105 C 240,120 240,140 250,145 C 260,140 260,120 250,105 Z" fill="url(#goldGrad)" transform="rotate(180, 250, 250)" />
+    <path d="M 250,105 C 240,120 240,140 250,145 C 260,140 260,120 250,105 Z" fill="url(#goldGrad)" transform="rotate(210, 250, 250)" />
+    <path d="M 250,105 C 240,120 240,140 250,145 C 260,140 260,120 250,105 Z" fill="url(#goldGrad)" transform="rotate(240, 250, 250)" />
+    <path d="M 250,105 C 240,120 240,140 250,145 C 260,140 260,120 250,105 Z" fill="url(#goldGrad)" transform="rotate(270, 250, 250)" />
+    <path d="M 250,105 C 240,120 240,140 250,145 C 260,140 260,120 250,105 Z" fill="url(#goldGrad)" transform="rotate(300, 250, 250)" />
+    <path d="M 250,105 C 240,120 240,140 250,145 C 260,140 260,120 250,105 Z" fill="url(#goldGrad)" transform="rotate(330, 250, 250)" />
+  </g>
+
+  <!-- Central Image (Latiyal Mata) with circular mask -->
+  <g clip-path="url(#circleClip)">
+    <!-- Fallback background color in case image fails to load -->
+    <circle cx="250" cy="250" r="125" fill="#E6C29D" />
+    <image href="/assets/logo/latiyal_mata.jpg" x="125" y="110" width="250" height="250" preserveAspectRatio="xMidYMid slice" />
+  </g>
+
+  <!-- Central Image Inner Golden Ring -->
+  <circle cx="250" cy="250" r="125" fill="none" stroke="url(#goldGrad)" stroke-width="4" />
+
+  <!-- Text: श्री लटियाल माता मंदिर -->
+  <text font-family="'Tiro Devanagari Hindi', 'Noto Serif Devanagari', 'Mukta', 'serif'" font-size="28" font-weight="bold" fill="#F3E5AB">
+    <textPath href="#topTextPath" startOffset="50%" text-anchor="middle">
+      श्री लटियाल माता मंदिर
+    </textPath>
+  </text>
+
+  <!-- Text: फलोदी, राजस्थान -->
+  <!-- Note: We use dy to position the text correctly above/below the path -->
+  <text font-family="'Tiro Devanagari Hindi', 'Noto Serif Devanagari', 'Mukta', 'serif'" font-size="22" font-weight="bold" fill="#F3E5AB">
+    <textPath href="#bottomTextPath" startOffset="50%" text-anchor="middle" dy="-10">
+      <tspan dy="20">फलोदी, राजस्थान</tspan>
+    </textPath>
+  </text>
+
+  <!-- Decorative Symbols (Om ॐ and Lotus/Diyas) on the sides -->
+  <!-- Left Side Star/Flower -->
+  <g transform="translate(68, 250) scale(0.6)">
+    <circle cx="0" cy="0" r="15" fill="url(#goldGrad)" />
+    <circle cx="0" cy="0" r="10" fill="#6B1D2F" />
+    <circle cx="0" cy="0" r="4" fill="url(#goldGrad)" />
+  </g>
+  <!-- Right Side Star/Flower -->
+  <g transform="translate(432, 250) scale(0.6)">
+    <circle cx="0" cy="0" r="15" fill="url(#goldGrad)" />
+    <circle cx="0" cy="0" r="10" fill="#6B1D2F" />
+    <circle cx="0" cy="0" r="4" fill="url(#goldGrad)" />
+  </g>
+</svg>
