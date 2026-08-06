@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "title": "श्री लटियाल माता दिव्य श्रृंगार दर्शन",
+    "type": "image",
+    "category": "Deity",
+    "thumbnail": "/assets/gallery/images/deity_thumb.jpg",
+    "url": "/assets/gallery/images/deity.jpg",
+    "date": "2026-07-01",
+    "description": "नवीन पुष्पों और दिव्य आभूषणों से सुसज्जित माता रानी के मनोहारी दर्शन।"
+  },
+  {
+    "id": 2,
+    "title": "मंदिर मुख्य द्वार और भव्य शिखर",
+    "type": "image",
+    "category": "Architecture",
+    "thumbnail": "/assets/gallery/images/shikhar_thumb.jpg",
+    "url": "/assets/gallery/images/shikhar.jpg",
+    "date": "2026-06-15",
+    "description": "राजस्थान के पीले बलुआ पत्थर से बना मंदिर का मुख्य द्वार एवं ऊँचा नक्काशीदार शिखर।"
+  },
+  {
+    "id": 3,
+    "title": "मंगला आरती में उमड़ा जनसैलाब",
+    "type": "image",
+    "category": "Festivals",
+    "thumbnail": "/assets/gallery/images/aarti_crowd_thumb.jpg",
+    "url": "/assets/gallery/images/aarti_crowd.jpg",
+    "date": "2026-05-20",
+    "description": "प्रातः काल होने वाली मंगला आरती में माता के जयकारों के साथ उमड़े श्रद्धालु।"
+  },
+  {
+    "id": 4,
+    "title": "ऐतिहासिक खेजड़ी वृक्ष (खेजड़ बेरी)",
+    "type": "image",
+    "category": "Heritage",
+    "thumbnail": "/assets/gallery/images/khejri_thumb.jpg",
+    "url": "/assets/gallery/images/khejri.jpg",
+    "date": "2026-05-10",
+    "description": "मंदिर परिसर में स्थित पवित्र खेजड़ी वृक्ष जिसके नीचे माता जी प्रकट हुई थीं।"
+  },
+  {
+    "id": 5,
+    "title": "शारदीय नवरात्र महायज्ञ एवं पूर्णाहुति",
+    "type": "image",
+    "category": "Festivals",
+    "thumbnail": "/assets/gallery/images/mahayajna_thumb.jpg",
+    "url": "/assets/gallery/images/mahayajna.jpg",
+    "date": "2026-04-18",
+    "description": "नवरात्र महोत्सव की पूर्णाहुति पर आयोजित भव्य हवन एवं महायज्ञ।"
+  },
+  {
+    "id": 6,
+    "title": "मंदिर सभामंडप की सुंदर नक्काशी",
+    "type": "image",
+    "category": "Architecture",
+    "thumbnail": "/assets/gallery/images/pillars_thumb.jpg",
+    "url": "/assets/gallery/images/pillars.jpg",
+    "date": "2026-03-05",
+    "description": "सभा मंडप के स्तंभों पर की गई सूक्ष्म वास्तुकला और मूर्तिकला।"
+  },
+  {
+    "id": 7,
+    "title": "श्री लटियाल माता जी की आरती और स्तुति (Official)",
+    "type": "video",
+    "category": "Aarti",
+    "thumbnail": "/assets/gallery/images/video_aarti_thumb.jpg",
+    "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "date": "2026-01-10",
+    "description": "मंदिर के पुजारियों द्वारा गाया गया माता का मधुर भजन और संध्या आरती का सीधा प्रसारण।"
+  },
+  {
+    "id": 8,
+    "title": "भाद्रपद मेले की भव्य शोभायात्रा और नृत्य",
+    "type": "video",
+    "category": "Festivals",
+    "thumbnail": "/assets/gallery/images/video_fair_thumb.jpg",
+    "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "date": "2026-02-15",
+    "description": "वार्षिक मेले में फलोदी नगर में निकाली गई पारंपरिक कलश यात्रा और गैर नृत्य का वीडियो।"
+  },
+  {
+    "id": 9,
+    "title": "मंदिर परिसर विकास योजना - २०२६-३०",
+    "type": "document",
+    "category": "Development",
+    "thumbnail": "/assets/gallery/images/doc_plan_thumb.jpg",
+    "url": "/assets/gallery/documents/temple_development_plan_2026.pdf",
+    "date": "2026-06-01",
+    "description": "मंदिर न्यास द्वारा तैयार की गई आगंतुकों की सुविधा हेतु नवीन गलियारा व विश्राम गृह निर्माण की मार्गदर्शिका (PDF)।"
+  },
+  {
+    "id": 10,
+    "title": "श्री लटियाल माता चालीसा एवं स्तोत्र",
+    "type": "document",
+    "category": "Prayers",
+    "thumbnail": "/assets/gallery/images/doc_prayers_thumb.jpg",
+    "url": "/assets/gallery/documents/latiyal_mata_chalisa.pdf",
+    "date": "2026-03-12",
+    "description": "नित्य पाठ हेतु श्री लटियाल माता चालीसा, नामावली एवं कवच का मुद्रित संस्करण (PDF)।"
+  }
+]
