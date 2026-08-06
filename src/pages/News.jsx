@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, Search, Newspaper, X, ArrowRight } from 'lucide-react';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
+import { getAssetUrl } from '../utils/assetPath';
 
 const News = () => {
   const [newsList, setNewsList] = useState([]);
@@ -10,7 +11,7 @@ const News = () => {
   const [selectedNews, setSelectedNews] = useState(null);
 
   useEffect(() => {
-    fetch('/assets/data/news.json')
+    fetch(getAssetUrl('/assets/data/news.json'))
       .then((res) => res.json())
       .then((data) => setNewsList(data))
       .catch((err) => console.error('Error loading news:', err));
@@ -72,7 +73,7 @@ const News = () => {
                 <div>
                   {/* Image */}
                   <div className="relative h-48 bg-maroon-dark/5 overflow-hidden">
-                    <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                    <img src={getAssetUrl(item.image)} alt={item.title} className="w-full h-full object-cover" />
                   </div>
 
                   {/* Body */}
@@ -124,7 +125,7 @@ const News = () => {
             >
               {/* Header Image */}
               <div className="relative h-64 bg-black overflow-hidden shrink-0">
-                <img src={selectedNews.image} alt={selectedNews.title} className="w-full h-full object-cover opacity-90" />
+                <img src={getAssetUrl(selectedNews.image)} alt={selectedNews.title} className="w-full h-full object-cover opacity-90" />
                 <button
                   onClick={() => setSelectedNews(null)}
                   className="absolute top-4 right-4 bg-black/50 hover:bg-black/80 text-white p-2 rounded-full transition-colors"

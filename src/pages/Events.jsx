@@ -3,12 +3,13 @@ import { motion } from 'framer-motion';
 import { Calendar, Clock, Award, Star } from 'lucide-react';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
+import { getAssetUrl } from '../utils/assetPath';
 
 const Events = () => {
   const [events, setEvents] = useState([]);
 
   useEffect(() => {
-    fetch('/assets/data/events.json')
+    fetch(getAssetUrl('/assets/data/events.json'))
       .then((res) => res.json())
       .then((data) => setEvents(data))
       .catch((err) => console.error('Error loading events:', err));
@@ -64,7 +65,7 @@ const Events = () => {
               {/* Event Image Banner */}
               <div className="relative h-64 overflow-hidden bg-maroon-dark/5">
                 <img
-                  src={event.image}
+                  src={getAssetUrl(event.image)}
                   alt={event.title}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />

@@ -3,12 +3,13 @@ import { motion } from 'framer-motion';
 import { ShieldCheck, Mail, Phone, Users } from 'lucide-react';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
+import { getAssetUrl } from '../utils/assetPath';
 
 const Committee = () => {
   const [committee, setCommittee] = useState([]);
 
   useEffect(() => {
-    fetch('/assets/data/committee.json')
+    fetch(getAssetUrl('/assets/data/committee.json'))
       .then((res) => res.json())
       .then((data) => setCommittee(data))
       .catch((err) => console.error('Error loading committee:', err));
@@ -59,7 +60,7 @@ const Committee = () => {
               {/* Member Photo */}
               <div className="w-32 h-32 rounded-full overflow-hidden p-1 border-2 border-gold shadow-md mb-4 bg-maroon-dark/5">
                 <img
-                  src={member.photo}
+                  src={getAssetUrl(member.photo)}
                   alt={member.name}
                   className="w-full h-full object-cover rounded-full hover:scale-105 transition-transform duration-300"
                 />

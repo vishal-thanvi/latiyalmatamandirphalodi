@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, Clock, Landmark, QrCode, AlertCircle, HeartHandshake, CheckCircle2 } from 'lucide-react';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
+import { getAssetUrl } from '../utils/assetPath';
 
 const Contact = () => {
   const [contactInfo, setContactInfo] = useState(null);
@@ -10,7 +11,7 @@ const Contact = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   useEffect(() => {
-    fetch('/assets/data/contact.json')
+    fetch(getAssetUrl('/assets/data/contact.json'))
       .then((res) => res.json())
       .then((data) => setContactInfo(data))
       .catch((err) => console.error('Error loading contact info:', err));
@@ -259,7 +260,7 @@ const Contact = () => {
                   {/* Mock QR image */}
                   <div className="relative w-44 h-44 bg-ivory border-2 border-gold/30 rounded-lg mx-auto flex items-center justify-center p-2 shadow-inner">
                     <img
-                      src={contactInfo.donation.qrPlaceholder}
+                      src={getAssetUrl(contactInfo.donation.qrPlaceholder)}
                       alt="Donation UPI QR Code"
                       className="w-full h-full object-contain"
                     />

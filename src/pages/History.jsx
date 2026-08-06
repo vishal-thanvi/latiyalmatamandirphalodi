@@ -3,12 +3,13 @@ import { motion } from 'framer-motion';
 import { Calendar, HelpCircle, History as HistoryIcon, ShieldAlert } from 'lucide-react';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
+import { getAssetUrl } from '../utils/assetPath';
 
 const History = () => {
   const [templeData, setTempleData] = useState(null);
 
   useEffect(() => {
-    fetch('/assets/data/temple.json')
+    fetch(getAssetUrl('/assets/data/temple.json'))
       .then((res) => res.json())
       .then((data) => setTempleData(data))
       .catch((err) => console.error('Error loading history data:', err));
@@ -104,7 +105,7 @@ const History = () => {
           <div className="lg:col-span-4 flex justify-center">
             <div className="relative border-4 border-gold/60 p-2 rounded-2xl bg-white shadow-xl max-w-sm">
               <img
-                src="/assets/gallery/images/khejri.jpg"
+                src={getAssetUrl("/assets/gallery/images/khejri.jpg")}
                 alt="ऐतिहासिक खेजड़ी वृक्ष"
                 className="w-full h-auto rounded-xl hover:scale-105 transition-transform duration-300"
               />

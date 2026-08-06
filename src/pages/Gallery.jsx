@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, Download, Play, FileText, Image as ImageIcon, Video, X, ChevronLeft, ChevronRight, Filter } from 'lucide-react';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
+import { getAssetUrl } from '../utils/assetPath';
 
 const Gallery = () => {
   const location = useLocation();
@@ -20,7 +21,7 @@ const Gallery = () => {
   else if (location.pathname.includes('/documents')) activeTab = 'documents';
 
   useEffect(() => {
-    fetch('/assets/data/gallery.json')
+    fetch(getAssetUrl('/assets/data/gallery.json'))
       .then((res) => res.json())
       .then((data) => setGalleryItems(data))
       .catch((err) => console.error('Error loading gallery items:', err));
@@ -172,7 +173,7 @@ const Gallery = () => {
                   >
                     <div className="relative overflow-hidden aspect-[4/3] bg-maroon-dark/5">
                       <img
-                        src={item.thumbnail}
+                        src={getAssetUrl(item.thumbnail)}
                         alt={item.title}
                         loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -214,7 +215,7 @@ const Gallery = () => {
                     onClick={() => setActiveVideoUrl(item.url)}
                   >
                     <img
-                      src={item.thumbnail}
+                      src={getAssetUrl(item.thumbnail)}
                       alt={item.title}
                       className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
                     />
@@ -259,7 +260,7 @@ const Gallery = () => {
                     {/* Buttons */}
                     <div className="flex flex-wrap gap-3 pt-2">
                       <a
-                        href={item.url}
+                        href={getAssetUrl(item.url)}
                         target="_blank"
                         rel="noreferrer"
                         className="font-mukta inline-flex items-center gap-1.5 px-4 py-1.5 bg-gold/15 hover:bg-gold/30 text-maroon-dark font-bold text-xs rounded-full transition-colors border border-gold/30"
@@ -267,7 +268,7 @@ const Gallery = () => {
                         <Eye className="w-3.5 h-3.5" /> दस्तावेज़ देखें
                       </a>
                       <a
-                        href={item.url}
+                        href={getAssetUrl(item.url)}
                         download
                         className="font-mukta inline-flex items-center gap-1.5 px-4 py-1.5 bg-saffron text-white hover:bg-saffron-dark font-bold text-xs rounded-full transition-colors shadow-sm"
                       >
@@ -317,7 +318,7 @@ const Gallery = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <img
-                src={filteredItems[lightboxIndex]?.url}
+                src={getAssetUrl(filteredItems[lightboxIndex]?.url)}
                 alt={filteredItems[lightboxIndex]?.title}
                 className="max-w-full max-h-[75vh] object-contain rounded border border-gold/30 shadow-2xl"
               />

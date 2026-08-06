@@ -1,4 +1,5 @@
 import React from 'react';
+import { getAssetUrl } from '../utils/assetPath';
 
 const MandalaFrame = ({ imageSrc, imageAlt = "श्री लटियाल माता", className = "w-80 h-80 sm:w-96 sm:h-96 lg:w-[450px] lg:h-[450px]" }) => {
   return (
@@ -88,7 +89,7 @@ const MandalaFrame = ({ imageSrc, imageAlt = "श्री लटियाल �
       {/* 3. LARGER CENTRAL MATA PHOTO CIRCLE CUTOUT (Enlarged Photo Size) */}
       <div className="relative z-10 w-[78%] h-[78%] rounded-full p-1.5 bg-gradient-to-b from-gold-light via-gold to-gold-dark shadow-2xl border-2 border-gold-bright flex items-center justify-center overflow-hidden">
         <img
-          src={imageSrc}
+          src={getAssetUrl(imageSrc)}
           alt={imageAlt}
           className="w-full h-full object-cover rounded-full shadow-inner transform hover:scale-105 transition-transform duration-700"
         />

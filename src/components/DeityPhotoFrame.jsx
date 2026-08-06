@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Diya from './Diya';
+import { getAssetUrl } from '../utils/assetPath';
 
 const DeityPhotoFrame = ({
   imageSrc = "/assets/gallery/images/deity.jpg",
@@ -88,7 +89,7 @@ const DeityPhotoFrame = ({
             {/* CENTRAL DEITY PHOTO (REVEALED BEHIND GATES) */}
             <div className="w-full h-full relative z-10 rounded overflow-hidden shadow-inner">
               <img
-                src={imageSrc}
+                src={getAssetUrl(imageSrc)}
                 alt={imageAlt}
                 className="w-full h-full object-cover rounded transition-transform duration-1000"
               />

@@ -9,6 +9,7 @@ import DailyQuote from '../components/DailyQuote';
 import QuickCards from '../components/QuickCards';
 import MandalaFrame from '../components/MandalaFrame';
 import DeityPhotoFrame from '../components/DeityPhotoFrame';
+import { getAssetUrl } from '../utils/assetPath';
 
 const Home = () => {
   const [slides, setSlides] = useState([]);
@@ -18,17 +19,17 @@ const Home = () => {
 
   // Load sliders.json and temple.json dynamically
   useEffect(() => {
-    fetch('/assets/data/sliders.json')
+    fetch(getAssetUrl('/assets/data/sliders.json'))
       .then((res) => res.json())
       .then((data) => setSlides(data))
       .catch((err) => console.error('Error loading sliders:', err));
 
-    fetch('/assets/data/temple.json')
+    fetch(getAssetUrl('/assets/data/temple.json'))
       .then((res) => res.json())
       .then((data) => setTempleData(data))
       .catch((err) => console.error('Error loading temple details:', err));
 
-    fetch('/assets/data/aarti.json')
+    fetch(getAssetUrl('/assets/data/aarti.json'))
       .then((res) => res.json())
       .then((data) => setAartiData(data))
       .catch((err) => console.error('Error loading aarti details:', err));

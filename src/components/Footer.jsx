@@ -2,8 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Compass, ShieldCheck, HeartHandshake } from 'lucide-react';
 import Diya from './Diya';
+import { getAssetUrl } from '../utils/assetPath';
 
-const logoSrc = "/assets/logo/logo.svg";
+const logoSrc = getAssetUrl("/assets/logo/logo.svg");
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();

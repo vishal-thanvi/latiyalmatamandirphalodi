@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-const logoSrc = "/assets/logo/logo.svg";
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Search, ChevronDown } from 'lucide-react';
 import TempleBell from './TempleBell';
+import { getAssetUrl } from '../utils/assetPath';
+
+const logoSrc = getAssetUrl("/assets/logo/logo.svg");
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);

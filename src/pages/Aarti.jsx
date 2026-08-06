@@ -3,13 +3,14 @@ import { motion } from 'framer-motion';
 import { Clock, Copy, Check, Printer, FileText } from 'lucide-react';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
+import { getAssetUrl } from '../utils/assetPath';
 
 const Aarti = () => {
   const [aartiData, setAartiData] = useState(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    fetch('/assets/data/aarti.json')
+    fetch(getAssetUrl('/assets/data/aarti.json'))
       .then((res) => res.json())
       .then((data) => setAartiData(data))
       .catch((err) => console.error('Error loading aarti details:', err));
