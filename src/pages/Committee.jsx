@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ShieldCheck, Mail, Phone, Users } from 'lucide-react';
+import SEO from '../components/SEO';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
 import { getAssetUrl } from '../utils/assetPath';
@@ -15,8 +16,44 @@ const Committee = () => {
       .catch((err) => console.error('Error loading committee:', err));
   }, []);
 
+  const committeeSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "श्री लटियाल माता मंदिर न्यास, फलोदी",
+        "url": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/committee",
+        "logo": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/assets/logo/logo.svg",
+        "description": "श्री लटियाल माता मंदिर फलोदी का पंजीकृत धार्मिक एवं धर्मार्थ न्यास मंडल।"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "मुख्य पृष्ठ (Home)",
+            "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "न्यास समिति (Committee)",
+            "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/committee"
+          }
+        ]
+      }
+    ]
+  };
+
   return (
     <div className="pt-24 bg-ivory min-h-screen relative bg-temple-pattern pb-20">
+      <SEO
+        title="मंदिर न्यास समिति एवं प्रबंधक | श्री लटियाल माता मंदिर फलोदी"
+        description="श्री लटियाल माता मंदिर न्यास फलोदी के अधिकृत न्यासी मंडल, प्रबन्धक समिति एवं विकास कार्यों का परिचय।"
+        canonical="/committee"
+        schema={committeeSchema}
+      />
       
       {/* Header */}
       <div className="bg-maroon-dark text-ivory py-16 relative overflow-hidden text-center rajasthani-border-bottom border-b-8 border-gold">
@@ -41,9 +78,9 @@ const Committee = () => {
           <div className="flex justify-center text-saffron mb-2">
             <Users className="w-10 h-10" />
           </div>
-          <h3 className="font-tiro text-2xl font-bold text-maroon-dark">
+          <h2 className="font-tiro text-2xl font-bold text-maroon-dark">
             अध्यक्षीय संदेश एवं परिचय
-          </h3>
+          </h2>
           <p className="font-mukta text-base text-maroon-dark/80 leading-relaxed text-justify sm:text-center">
             श्री लटियाल माता मंदिर ट्रस्ट, फलोदी एक पंजीकृत धार्मिक एवं सामाजिक न्यास है। न्यास मंडल का मुख्य उद्देश्य माताजी की दैनिक पूजा-अर्चना को विधि-विधान से संपन्न कराना, मंदिर की ऐतिहासिक पीले बलुआ पत्थर की वास्तुकला को संरक्षित रखना और श्रद्धालुओं के सुगम दर्शन हेतु सुविधाओं का निरंतर विस्तार करना है।
           </p>
@@ -62,6 +99,9 @@ const Committee = () => {
                 <img
                   src={getAssetUrl(member.photo)}
                   alt={member.name}
+                  loading="lazy"
+                  width="128"
+                  height="128"
                   className="w-full h-full object-cover rounded-full hover:scale-105 transition-transform duration-300"
                 />
               </div>
@@ -72,9 +112,9 @@ const Committee = () => {
               </span>
 
               {/* Member Details */}
-              <h4 className="font-tiro text-xl font-bold text-maroon mb-2">
+              <h3 className="font-tiro text-xl font-bold text-maroon mb-2">
                 {member.name}
-              </h4>
+              </h3>
               
               <p className="font-mukta text-xs text-maroon-dark/75 leading-relaxed">
                 {member.description}

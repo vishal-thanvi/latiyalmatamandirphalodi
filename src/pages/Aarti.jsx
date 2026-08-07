@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Clock, Copy, Check, Printer, FileText } from 'lucide-react';
+import SEO from '../components/SEO';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
 import { getAssetUrl } from '../utils/assetPath';
@@ -35,8 +36,33 @@ const Aarti = () => {
     );
   }
 
+  const aartiSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "मुख्य पृष्ठ (Home)",
+        "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "आरती समय व स्तुति (Aarti)",
+        "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/aarti"
+      }
+    ]
+  };
+
   return (
     <div className="pt-24 bg-ivory min-h-screen relative bg-temple-pattern pb-20">
+      <SEO
+        title="नित्य आरती समय एवं स्तुति | श्री लटियाल माता मंदिर फलोदी (मंगला, राजभोग, संध्या)"
+        description="श्री लटियाल माता मंदिर फलोदी की दैनिक आरती का समय (मंगला प्रातः 06:00, राजभोग 12:15, संध्या 07:15) एवं श्री लटियाल माता जी की सम्पूर्ण आरती व स्तुति।"
+        canonical="/aarti"
+        schema={aartiSchema}
+      />
       
       {/* Header */}
       <div className="bg-maroon-dark text-ivory py-16 relative overflow-hidden text-center rajasthani-border-bottom border-b-8 border-gold">
@@ -58,9 +84,9 @@ const Aarti = () => {
         
         {/* Timings Grid */}
         <div className="space-y-6 mb-16">
-          <h3 className="font-tiro text-2xl font-bold text-maroon border-l-4 border-gold pl-3">
+          <h2 className="font-tiro text-2xl font-bold text-maroon border-l-4 border-gold pl-3">
             दैनिक आरती सारिणी (Aarti Timings)
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {aartiData.timings.map((aarti) => (
               <div
@@ -71,7 +97,7 @@ const Aarti = () => {
                   <div className="w-10 h-10 bg-saffron/10 rounded-full flex items-center justify-center border border-saffron/20 mb-4 text-saffron">
                     <Clock className="w-5 h-5" />
                   </div>
-                  <h4 className="font-tiro text-lg font-bold text-maroon mb-2">{aarti.name}</h4>
+                  <h3 className="font-tiro text-lg font-bold text-maroon mb-2">{aarti.name}</h3>
                   <span className="font-mukta inline-block bg-saffron/10 text-saffron-dark font-bold text-base px-3.5 py-0.5 rounded-full mb-3 border border-saffron/20">
                     {aarti.time}
                   </span>
@@ -85,16 +111,17 @@ const Aarti = () => {
         {/* Lyrics Panel */}
         <div className="bg-white rounded-2xl border border-gold/15 shadow-md overflow-hidden printable-area">
           <div className="bg-maroon-dark/5 p-4 border-b border-gold/10 flex flex-wrap justify-between items-center gap-4">
-            <span className="font-tiro text-xl font-bold text-maroon flex items-center gap-2">
+            <h2 className="font-tiro text-xl font-bold text-maroon flex items-center gap-2">
               <FileText className="w-5 h-5 text-saffron" />
               {aartiData.lyrics[0].title}
-            </span>
+            </h2>
             
             {/* Copy & Print buttons */}
             <div className="flex gap-2">
               <button
                 onClick={handleCopy}
-                className="font-mukta inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gold/20 hover:border-gold text-maroon text-xs font-bold rounded-lg transition-colors shadow-sm"
+                aria-label="आरती टेक्स्ट कॉपी करें"
+                className="font-mukta inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gold/20 hover:border-gold text-maroon text-xs font-bold rounded-lg transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gold"
               >
                 {copied ? (
                   <>
@@ -108,7 +135,8 @@ const Aarti = () => {
               </button>
               <button
                 onClick={handlePrint}
-                className="font-mukta inline-flex items-center gap-1.5 px-3 py-1.5 bg-saffron text-white hover:bg-saffron-dark text-xs font-bold rounded-lg transition-colors shadow-sm"
+                aria-label="आरती प्रिंट करें"
+                className="font-mukta inline-flex items-center gap-1.5 px-3 py-1.5 bg-saffron text-white hover:bg-saffron-dark text-xs font-bold rounded-lg transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gold"
               >
                 <Printer className="w-3.5 h-3.5" /> प्रिंट करें (Print)
               </button>

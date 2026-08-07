@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ShieldCheck, Award, Heart, HelpCircle, CheckCircle2 } from 'lucide-react';
+import SEO from '../components/SEO';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
 import { getAssetUrl } from '../utils/assetPath';
@@ -23,6 +24,26 @@ const About = () => {
     );
   }
 
+  // Schema.org BreadcrumbList for About page
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "मुख्य पृष्ठ (Home)",
+        "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "मंदिर परिचय (About)",
+        "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/about"
+      }
+    ]
+  };
+
   // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -39,6 +60,12 @@ const About = () => {
 
   return (
     <div className="pt-24 bg-ivory relative min-h-screen bg-temple-pattern pb-16">
+      <SEO
+        title="मंदिर परिचय एवं महिमा | श्री लटियाल माता मंदिर फलोदी (खेजड़लेरी राय भवानी)"
+        description="श्री लटियाल माता मंदिर फलोदी का विस्तृत परिचय, कुलदेवी महिमा, स्थापत्य कला एवं मंदिर परिसर में श्रद्धालुओं हेतु उपलब्ध सुविधाओं की पूरी जानकारी।"
+        canonical="/about"
+        schema={aboutSchema}
+      />
       
       {/* Page Header */}
       <div className="bg-maroon-dark text-ivory py-16 relative overflow-hidden text-center rajasthani-border-bottom border-b-8 border-gold">
@@ -61,7 +88,7 @@ const About = () => {
             श्री लटियाल माता मंदिर परिचय
           </motion.h1>
           <p className="font-mukta text-sandstone text-base mt-2">
-            खेजड़ बेरी राय भवानी कुलदेवी मंदिर, फलोदी (राजस्थान)
+            खेजड़लेरी राय भवानी कुलदेवी मंदिर, फलोदी (राजस्थान)
           </p>
         </div>
       </div>
@@ -78,9 +105,9 @@ const About = () => {
           <motion.div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-6 text-left">
               <div className="flex items-center gap-2">
-                <span className="font-tiro text-2xl font-bold text-maroon border-l-4 border-gold pl-3">
-                  मां लटियाल भवानी (खेजड़ बेरी राय)
-                </span>
+                <h2 className="font-tiro text-2xl font-bold text-maroon border-l-4 border-gold pl-3">
+                  मां लटियाल भवानी (खेजड़लेरी राय)
+                </h2>
               </div>
               <p className="font-mukta text-lg text-maroon-dark/95 leading-relaxed text-justify">
                 {templeData.introduction}
@@ -95,8 +122,11 @@ const About = () => {
               <div className="border-4 border-gold/60 p-2 rounded-2xl bg-white shadow-xl max-w-sm w-full">
                 <img
                   src={getAssetUrl("/assets/gallery/images/deity.jpg")}
-                  alt="श्री लटियाल माता मंदिर"
+                  alt="श्री लटियाल माता मंदिर फलोदी"
                   className="w-full h-auto rounded-xl hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                  width="400"
+                  height="500"
                 />
               </div>
             </div>
@@ -107,9 +137,9 @@ const About = () => {
             <GoldParticles />
             <div className="relative z-10 text-left space-y-8">
               <div className="text-center md:text-left">
-                <h3 className="font-tiro text-2xl sm:text-3xl font-bold text-gold-light">
+                <h2 className="font-tiro text-2xl sm:text-3xl font-bold text-gold-light">
                   {templeData.architecture.title}
-                </h3>
+                </h2>
                 <div className="w-20 h-0.5 bg-saffron mt-2 mx-auto md:mx-0"></div>
               </div>
               
@@ -126,7 +156,7 @@ const About = () => {
                     <div className="w-10 h-10 bg-gold/10 rounded-full flex items-center justify-center border border-gold/30 mb-4">
                       <CheckCircle2 className="w-5 h-5 text-gold" />
                     </div>
-                    <h4 className="font-tiro text-lg font-bold text-gold-light mb-2">{feature.title}</h4>
+                    <h3 className="font-tiro text-lg font-bold text-gold-light mb-2">{feature.title}</h3>
                     <p className="font-mukta text-xs text-ivory/80 leading-relaxed">{feature.description}</p>
                   </div>
                 ))}
@@ -138,9 +168,9 @@ const About = () => {
           <motion.div variants={itemVariants} className="text-left space-y-8">
             <div className="text-center">
               <span className="text-saffron font-bold text-sm tracking-wider font-mukta">सुविधाएं एवं व्यवस्थाएं</span>
-              <h3 className="font-tiro text-2xl sm:text-3xl font-bold text-maroon-dark mt-1">
+              <h2 className="font-tiro text-2xl sm:text-3xl font-bold text-maroon-dark mt-1">
                 श्रद्धालुओं हेतु मंदिर परिसर में उपलब्ध सुविधाएं
-              </h3>
+              </h2>
               <div className="w-16 h-1 bg-gold mx-auto mt-2 rounded-full"></div>
             </div>
 
@@ -154,7 +184,7 @@ const About = () => {
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-tiro text-lg font-bold text-maroon">{facility.title}</h4>
+                    <h3 className="font-tiro text-lg font-bold text-maroon">{facility.title}</h3>
                     <p className="font-mukta text-sm text-maroon-dark/85 mt-1">{facility.description}</p>
                   </div>
                 </div>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, HelpCircle, History as HistoryIcon, ShieldAlert } from 'lucide-react';
+import SEO from '../components/SEO';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
 import { getAssetUrl } from '../utils/assetPath';
@@ -22,6 +23,25 @@ const History = () => {
       </div>
     );
   }
+
+  const historySchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "मुख्य पृष्ठ (Home)",
+        "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "पौराणिक इतिहास (History)",
+        "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/history"
+      }
+    ]
+  };
 
   // Sample historical milestones
   const milestones = [
@@ -54,7 +74,13 @@ const History = () => {
 
   return (
     <div className="pt-24 bg-ivory relative min-h-screen bg-temple-pattern pb-16">
-      
+      <SEO
+        title="पौराणिक इतिहास एवं कथा | श्री लटियाल माता मंदिर फलोदी (खेजड़लेरी राय भवानी)"
+        description="श्री लटियाल माता मंदिर का सदियों पुराना गौरवशाली इतिहास, प्राकट्य कथा, शमी (खेजड़ी) वृक्ष का महत्व एवं ऐतिहासिक घटनाक्रम।"
+        canonical="/history"
+        schema={historySchema}
+      />
+
       {/* Page Header */}
       <div className="bg-maroon-dark text-ivory py-16 relative overflow-hidden text-center rajasthani-border-bottom border-b-8 border-gold">
         <GoldParticles />
@@ -98,7 +124,7 @@ const History = () => {
               {templeData.history.description}
             </p>
             <p className="font-mukta text-base text-maroon-dark/85 leading-relaxed text-justify">
-              माताजी को 'खेजड़ बेरी राय भवानी' के रूप में पूजा जाता है। यह नाम उस पवित्र 'खेजड़ी' (शमी) वृक्ष के कारण मिला जो कि मंदिर परिसर में आज भी फल-फूल रहा है। ऐतिहासिक मान्यताओं के अनुसार माताजी ने इसी शमी वृक्ष के झुरमुट में अपने भक्तों को अभय प्रदान किया था।
+              माताजी को <strong>'खेजड़लेरी राय भवानी'</strong> के रूप में पूजा जाता है। यह नाम उस पवित्र 'खेजड़ी' (शमी) वृक्ष के कारण मिला जो कि मंदिर परिसर में आज भी फल-फूल रहा है। ऐतिहासिक मान्यताओं के अनुसार माताजी ने इसी शमी वृक्ष के झुरमुट में अपने भक्तों को अभय प्रदान किया था।
             </p>
           </div>
 
@@ -106,11 +132,14 @@ const History = () => {
             <div className="relative border-4 border-gold/60 p-2 rounded-2xl bg-white shadow-xl max-w-sm">
               <img
                 src={getAssetUrl("/assets/gallery/images/khejri.jpg")}
-                alt="ऐतिहासिक खेजड़ी वृक्ष"
+                alt="ऐतिहासिक खेजड़ी वृक्ष (खेजड़लेरी)"
                 className="w-full h-auto rounded-xl hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+                width="360"
+                height="480"
               />
               <div className="absolute bottom-4 left-4 right-4 bg-maroon-dark/90 text-gold-light text-center py-2 px-3 rounded-lg text-xs font-tiro border border-gold/50">
-                पवित्र खेजड़ बेरी (शमी वृक्ष)
+                पवित्र खेजड़लेरी (शमी वृक्ष)
               </div>
             </div>
           </div>
@@ -119,9 +148,9 @@ const History = () => {
         {/* Timeline Section */}
         <div className="mt-20">
           <div className="text-center max-w-xl mx-auto mb-16">
-            <h3 className="font-tiro text-2xl sm:text-3xl font-bold text-maroon-dark">
+            <h2 className="font-tiro text-2xl sm:text-3xl font-bold text-maroon-dark">
               ऐतिहासिक घटनाक्रम (Timeline)
-            </h3>
+            </h2>
             <div className="w-16 h-1 bg-gold mx-auto mt-2 rounded-full"></div>
             <p className="font-mukta text-sm text-maroon-dark/70 mt-2">
               मंदिर के प्राकट्य से लेकर आधुनिक काल तक की यात्रा
@@ -154,9 +183,9 @@ const History = () => {
                   <span className="inline-block md:hidden font-tiro font-bold text-saffron text-xs mb-1.5 bg-saffron/10 px-2 py-0.5 rounded border border-saffron/30">
                     {item.year}
                   </span>
-                  <h4 className="font-tiro text-xl font-bold text-maroon mb-2">
+                  <h3 className="font-tiro text-xl font-bold text-maroon mb-2">
                     {item.title}
-                  </h4>
+                  </h3>
                   <p className="font-mukta text-sm text-maroon-dark/80 leading-relaxed text-justify">
                     {item.description}
                   </p>

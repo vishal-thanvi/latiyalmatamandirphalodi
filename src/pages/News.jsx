@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, Search, Newspaper, X, ArrowRight } from 'lucide-react';
+import SEO from '../components/SEO';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
 import { getAssetUrl } from '../utils/assetPath';
@@ -17,6 +18,25 @@ const News = () => {
       .catch((err) => console.error('Error loading news:', err));
   }, []);
 
+  const newsSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "मुख्य पृष्ठ (Home)",
+        "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "समाचार एवं घोषणाएं (News)",
+        "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/news"
+      }
+    ]
+  };
+
   // Filter based on search query
   const filteredNews = newsList.filter((item) =>
     item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -25,6 +45,12 @@ const News = () => {
 
   return (
     <div className="pt-24 bg-ivory min-h-screen relative bg-temple-pattern pb-20">
+      <SEO
+        title="ताजा समाचार एवं घोषणाएं | श्री लटियाल माता मंदिर फलोदी"
+        description="श्री लटियाल माता मंदिर न्यास फलोदी से जुड़ी ताजा खबरें, प्रेस विज्ञप्ति, आयोजन घोषणाएं एवं विकास कार्य।"
+        canonical="/news"
+        schema={newsSchema}
+      />
       
       {/* Header */}
       <div className="bg-maroon-dark text-ivory py-16 relative overflow-hidden text-center rajasthani-border-bottom border-b-8 border-gold">
@@ -53,6 +79,7 @@ const News = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="समाचार या घोषणा खोजें..."
+              aria-label="समाचार या घोषणा खोजें"
               className="w-full pl-10 pr-4 py-2.5 rounded-full border border-gold/30 bg-white focus:outline-none focus:border-saffron font-mukta text-sm shadow-sm"
             />
           </div>
@@ -73,7 +100,7 @@ const News = () => {
                 <div>
                   {/* Image */}
                   <div className="relative h-48 bg-maroon-dark/5 overflow-hidden">
-                    <img src={getAssetUrl(item.image)} alt={item.title} className="w-full h-full object-cover" />
+                    <img src={getAssetUrl(item.image)} alt={item.title} loading="lazy" width="360" height="200" className="w-full h-full object-cover" />
                   </div>
 
                   {/* Body */}
@@ -82,9 +109,9 @@ const News = () => {
                       <Calendar className="w-3.5 h-3.5" />
                       <span>दिनांक: {item.date}</span>
                     </div>
-                    <h3 className="font-tiro text-lg font-bold text-maroon leading-snug">
+                    <h2 className="font-tiro text-lg font-bold text-maroon leading-snug">
                       {item.title}
-                    </h3>
+                    </h2>
                     <p className="font-mukta text-xs text-maroon-dark/75 leading-relaxed text-justify">
                       {item.summary}
                     </p>
@@ -95,7 +122,8 @@ const News = () => {
                 <div className="p-5 pt-0">
                   <button
                     onClick={() => setSelectedNews(item)}
-                    className="w-full font-mukta flex items-center justify-center gap-1 py-2 bg-maroon-dark/5 hover:bg-saffron hover:text-white text-maroon font-bold text-xs rounded-lg transition-all"
+                    aria-label={`पूरा समाचार पढ़ें: ${item.title}`}
+                    className="w-full font-mukta flex items-center justify-center gap-1 py-2 bg-maroon-dark/5 hover:bg-saffron hover:text-white text-maroon font-bold text-xs rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-gold"
                   >
                     पूरा समाचार पढ़ें <ArrowRight className="w-3.5 h-3.5" />
                   </button>
@@ -128,7 +156,8 @@ const News = () => {
                 <img src={getAssetUrl(selectedNews.image)} alt={selectedNews.title} className="w-full h-full object-cover opacity-90" />
                 <button
                   onClick={() => setSelectedNews(null)}
-                  className="absolute top-4 right-4 bg-black/50 hover:bg-black/80 text-white p-2 rounded-full transition-colors"
+                  aria-label="समाचार विवरण बंद करें"
+                  className="absolute top-4 right-4 bg-black/50 hover:bg-black/80 text-white p-2 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-gold"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -141,9 +170,9 @@ const News = () => {
                   <span>प्रकाशन तिथि: {selectedNews.date}</span>
                 </div>
 
-                <h2 className="font-tiro text-2xl font-bold text-maroon leading-tight">
+                <h3 className="font-tiro text-2xl font-bold text-maroon leading-tight">
                   {selectedNews.title}
-                </h2>
+                </h3>
 
                 <div className="w-16 h-0.5 bg-gold"></div>
 

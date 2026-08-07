@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, Download, Play, FileText, Image as ImageIcon, Video, X, ChevronLeft, ChevronRight, Filter } from 'lucide-react';
+import SEO from '../components/SEO';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
 import { getAssetUrl } from '../utils/assetPath';
@@ -26,6 +27,25 @@ const Gallery = () => {
       .then((data) => setGalleryItems(data))
       .catch((err) => console.error('Error loading gallery items:', err));
   }, []);
+
+  const gallerySchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "मुख्य पृष्ठ (Home)",
+        "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "दिव्य गैलरी (Gallery)",
+        "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/gallery/photos"
+      }
+    ]
+  };
 
   // Filter items based on active tab and category
   const filteredItems = galleryItems.filter((item) => {
@@ -74,6 +94,12 @@ const Gallery = () => {
 
   return (
     <div className="pt-24 bg-ivory min-h-screen relative bg-temple-pattern pb-20">
+      <SEO
+        title="दिव्य दर्शन फोटो एवं वीडियो गैलरी | श्री लटियाल माता मंदिर फलोदी"
+        description="श्री लटियाल माता मंदिर फलोदी के दिव्य श्रृंगार दर्शन फोटो, आरती भजन वीडियो एवं धार्मिक पीडीएफ दस्तावेज़ संग्रह।"
+        canonical={`/gallery/${activeTab}`}
+        schema={gallerySchema}
+      />
       
       {/* Header */}
       <div className="bg-maroon-dark text-ivory py-16 relative overflow-hidden text-center rajasthani-border-bottom border-b-8 border-gold">
@@ -152,7 +178,8 @@ const Gallery = () => {
                   <button
                     key={cat}
                     onClick={() => setActiveCategory(cat)}
-                    className={`font-mukta text-sm px-3.5 py-1 rounded-full border transition-all ${
+                    aria-label={`फ़िल्टर श्रेणी: ${cat}`}
+                    className={`font-mukta text-sm px-3.5 py-1 rounded-full border transition-all focus:outline-none focus:ring-2 focus:ring-gold ${
                       activeCategory === cat
                         ? 'bg-saffron border-saffron text-white shadow-sm font-semibold'
                         : 'bg-white border-gold/20 text-maroon hover:border-gold/50'
@@ -176,6 +203,8 @@ const Gallery = () => {
                         src={getAssetUrl(item.thumbnail)}
                         alt={item.title}
                         loading="lazy"
+                        width="360"
+                        height="270"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       {/* Zoom icon overlay */}
@@ -187,7 +216,7 @@ const Gallery = () => {
                     </div>
                     <div className="p-4 text-left">
                       <span className="font-mukta text-xs text-saffron font-bold">{item.category}</span>
-                      <h4 className="font-tiro text-base font-bold text-maroon mt-1 leading-snug">{item.title}</h4>
+                      <h2 className="font-tiro text-base font-bold text-maroon mt-1 leading-snug">{item.title}</h2>
                       <p className="font-mukta text-xs text-maroon-dark/65 mt-1">{item.description}</p>
                     </div>
                   </div>
@@ -217,6 +246,9 @@ const Gallery = () => {
                     <img
                       src={getAssetUrl(item.thumbnail)}
                       alt={item.title}
+                      loading="lazy"
+                      width="480"
+                      height="270"
                       className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
                     />
                     {/* Play Button Overlay */}
@@ -227,7 +259,7 @@ const Gallery = () => {
                     </div>
                   </div>
                   <div className="p-5 text-left flex-grow">
-                    <h4 className="font-tiro text-lg font-bold text-maroon leading-snug">{item.title}</h4>
+                    <h2 className="font-tiro text-lg font-bold text-maroon leading-snug">{item.title}</h2>
                     <p className="font-mukta text-sm text-maroon-dark/75 mt-2 leading-relaxed">{item.description}</p>
                     <span className="inline-block mt-3 text-xs font-mukta font-medium text-maroon-dark/50">प्रकाशन तिथि: {item.date}</span>
                   </div>
@@ -254,7 +286,7 @@ const Gallery = () => {
                     <FileText className="w-8 h-8 text-saffron" />
                   </div>
                   <div className="flex-grow space-y-2">
-                    <h4 className="font-tiro text-lg font-bold text-maroon leading-snug">{item.title}</h4>
+                    <h2 className="font-tiro text-lg font-bold text-maroon leading-snug">{item.title}</h2>
                     <p className="font-mukta text-xs text-maroon-dark/75">{item.description}</p>
                     
                     {/* Buttons */}
@@ -263,14 +295,14 @@ const Gallery = () => {
                         href={getAssetUrl(item.url)}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-mukta inline-flex items-center gap-1.5 px-4 py-1.5 bg-gold/15 hover:bg-gold/30 text-maroon-dark font-bold text-xs rounded-full transition-colors border border-gold/30"
+                        className="font-mukta inline-flex items-center gap-1.5 px-4 py-1.5 bg-gold/15 hover:bg-gold/30 text-maroon-dark font-bold text-xs rounded-full transition-colors border border-gold/30 focus:outline-none focus:ring-2 focus:ring-gold"
                       >
                         <Eye className="w-3.5 h-3.5" /> दस्तावेज़ देखें
                       </a>
                       <a
                         href={getAssetUrl(item.url)}
                         download
-                        className="font-mukta inline-flex items-center gap-1.5 px-4 py-1.5 bg-saffron text-white hover:bg-saffron-dark font-bold text-xs rounded-full transition-colors shadow-sm"
+                        className="font-mukta inline-flex items-center gap-1.5 px-4 py-1.5 bg-saffron text-white hover:bg-saffron-dark font-bold text-xs rounded-full transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gold"
                       >
                         <Download className="w-3.5 h-3.5" /> डाउनलोड करें
                       </a>
@@ -296,7 +328,8 @@ const Gallery = () => {
             {/* Close button */}
             <button
               onClick={closeLightbox}
-              className="absolute top-4 right-4 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition-all focus:outline-none"
+              aria-label="लाइटबॉक्स बंद करें"
+              className="absolute top-4 right-4 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition-all focus:outline-none focus:ring-2 focus:ring-gold"
             >
               <X className="w-6 h-6" />
             </button>
@@ -304,7 +337,8 @@ const Gallery = () => {
             {/* Left Nav */}
             <button
               onClick={prevImage}
-              className="absolute left-4 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white focus:outline-none transition-all"
+              aria-label="पिछली तस्वीर देखें"
+              className="absolute left-4 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white focus:outline-none focus:ring-2 focus:ring-gold transition-all"
             >
               <ChevronLeft className="w-7 h-7" />
             </button>
@@ -324,7 +358,7 @@ const Gallery = () => {
               />
               <div className="text-center mt-4 text-white font-mukta max-w-xl">
                 <span className="text-saffron font-bold text-xs">{filteredItems[lightboxIndex]?.category}</span>
-                <h4 className="font-tiro text-lg text-gold-light mt-1 font-bold">{filteredItems[lightboxIndex]?.title}</h4>
+                <h3 className="font-tiro text-lg text-gold-light mt-1 font-bold">{filteredItems[lightboxIndex]?.title}</h3>
                 <p className="text-sm text-ivory/80 mt-1">{filteredItems[lightboxIndex]?.description}</p>
               </div>
             </motion.div>
@@ -332,7 +366,8 @@ const Gallery = () => {
             {/* Right Nav */}
             <button
               onClick={nextImage}
-              className="absolute right-4 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white focus:outline-none transition-all"
+              aria-label="अगली तस्वीर देखें"
+              className="absolute right-4 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white focus:outline-none focus:ring-2 focus:ring-gold transition-all"
             >
               <ChevronRight className="w-7 h-7" />
             </button>
@@ -353,7 +388,8 @@ const Gallery = () => {
             {/* Close Button */}
             <button
               onClick={() => setActiveVideoUrl(null)}
-              className="absolute top-4 right-4 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition-all focus:outline-none"
+              aria-label="वीडियो प्लेयर बंद करें"
+              className="absolute top-4 right-4 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition-all focus:outline-none focus:ring-2 focus:ring-gold"
             >
               <X className="w-6 h-6" />
             </button>
@@ -368,7 +404,7 @@ const Gallery = () => {
             >
               <iframe
                 src={activeVideoUrl}
-                title="Temple Video Player"
+                title="श्री लटियाल माता मंदिर वीडियो"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen

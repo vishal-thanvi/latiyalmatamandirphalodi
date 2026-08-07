@@ -13,7 +13,7 @@ const DailyQuote = () => {
       author: "— अमर वाणी सन्देश"
     },
     {
-      text: "खेजड़ बेरी राय भवानी का पावन दरबार हर दुःख और संताप को हरने वाला दिव्य आशियाना है।",
+      text: "खेजड़लेरी राय भवानी का पावन दरबार हर दुःख और संताप को हरने वाला दिव्य आशियाना है।",
       author: "— सिद्ध पीठ लटियाल धाम"
     }
   ];
@@ -64,7 +64,8 @@ const DailyQuote = () => {
         {/* Right Change Button */}
         <button
           onClick={nextQuote}
-          className="shrink-0 flex items-center gap-2 bg-gold/10 hover:bg-gold/20 text-gold border border-gold/40 px-4 py-2 rounded-full text-xs font-mukta font-bold transition-all hover:scale-105 active:scale-95 shadow-sm"
+          aria-label="अगला दिव्य सन्देश देखें"
+          className="shrink-0 flex items-center gap-2 bg-gold/10 hover:bg-gold/20 text-gold border border-gold/40 px-4 py-2 rounded-full text-xs font-mukta font-bold transition-all hover:scale-105 active:scale-95 shadow-sm focus:outline-none focus:ring-2 focus:ring-gold"
           title="अगला सन्देश देखें"
         >
           <RefreshCw className="w-3.5 h-3.5 text-saffron animate-spin-slow" />

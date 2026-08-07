@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, Clock, Landmark, QrCode, AlertCircle, HeartHandshake, CheckCircle2 } from 'lucide-react';
+import SEO from '../components/SEO';
 import Diya from '../components/Diya';
 import GoldParticles from '../components/GoldParticles';
 import { getAssetUrl } from '../utils/assetPath';
@@ -38,8 +39,50 @@ const Contact = () => {
     );
   }
 
+  const contactSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Place",
+        "name": "श्री लटियाल माता मंदिर फलोदी",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "किला रोड, मुख्य बाजार",
+          "addressLocality": "फलोदी",
+          "addressRegion": "राजस्थान",
+          "postalCode": "342301",
+          "addressCountry": "IN"
+        },
+        "telephone": "+91-2928-222123"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "मुख्य पृष्ठ (Home)",
+            "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "संपर्क एवं दान (Contact)",
+            "item": "https://vishal-thanvi.github.io/latiyalmatamandirphalodi/contact"
+          }
+        ]
+      }
+    ]
+  };
+
   return (
     <div className="pt-24 bg-ivory min-h-screen relative bg-temple-pattern pb-20">
+      <SEO
+        title="संपर्क सूत्र एवं दान सहयोग | श्री लटियाल माता मंदिर फलोदी"
+        description="श्री लटियाल माता मंदिर फलोदी का आधिकारिक पता, फोन नंबर, मानचित्र दिशा-निर्देश एवं बैंक खाता विवरण (दान राशि 80G कर मुक्त)।"
+        canonical="/contact"
+        schema={contactSchema}
+      />
       
       {/* Header */}
       <div className="bg-maroon-dark text-ivory py-16 relative overflow-hidden text-center rajasthani-border-bottom border-b-8 border-gold">
@@ -66,10 +109,10 @@ const Contact = () => {
             
             {/* Contact Details Card */}
             <div className="bg-white p-6 rounded-2xl border border-gold/15 shadow-sm space-y-6">
-              <h3 className="font-tiro text-2xl font-bold text-maroon flex items-center gap-2">
+              <h2 className="font-tiro text-2xl font-bold text-maroon flex items-center gap-2">
                 <MapPin className="w-6 h-6 text-saffron shrink-0" />
                 संपर्क विवरण
-              </h3>
+              </h2>
               <div className="w-16 h-0.5 bg-gold"></div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 font-mukta text-sm text-maroon-dark/85">
@@ -77,14 +120,14 @@ const Contact = () => {
                   <div className="flex items-start gap-2.5">
                     <MapPin className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-bold text-maroon">मंदिर का पता:</h4>
+                      <h3 className="font-bold text-maroon">मंदिर का पता:</h3>
                       <p className="text-xs text-maroon-dark/75 mt-1">{contactInfo.address}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Phone className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-bold text-maroon">दूरभाष (Phone):</h4>
+                      <h3 className="font-bold text-maroon">दूरभाष (Phone):</h3>
                       <p className="text-xs text-maroon-dark/75 mt-1">{contactInfo.phone}, {contactInfo.mobile}</p>
                     </div>
                   </div>
@@ -94,14 +137,14 @@ const Contact = () => {
                   <div className="flex items-start gap-2.5">
                     <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-bold text-maroon">ईमेल (Email):</h4>
+                      <h3 className="font-bold text-maroon">ईमेल (Email):</h3>
                       <p className="text-xs text-maroon-dark/75 mt-1">{contactInfo.email}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Clock className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-bold text-maroon">दर्शन समय:</h4>
+                      <h3 className="font-bold text-maroon">दर्शन समय:</h3>
                       <div className="text-xs text-maroon-dark/75 mt-1 space-y-0.5">
                         <p>ग्रीष्मकाल: {contactInfo.openingHours.summer}</p>
                         <p>शीतकाल: {contactInfo.openingHours.winter}</p>
@@ -128,16 +171,16 @@ const Contact = () => {
 
             {/* Interactive Form */}
             <div className="bg-white p-6 rounded-2xl border border-gold/15 shadow-sm">
-              <h3 className="font-tiro text-2xl font-bold text-maroon mb-2">
+              <h2 className="font-tiro text-2xl font-bold text-maroon mb-2">
                 हमसे संपर्क करें (Quick Inquiry)
-              </h3>
+              </h2>
               <div className="w-16 h-0.5 bg-gold mb-6"></div>
 
               {formSubmitted ? (
                 <div className="bg-green-50 border border-green-200 text-green-800 p-4 rounded-xl flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-bold">संदेश सफलतापूर्वक भेजा गया!</h4>
+                    <h3 className="font-bold">संदेश सफलतापूर्वक भेजा गया!</h3>
                     <p className="text-xs text-green-700 mt-1 font-mukta">
                       हम आपके संदेश की समीक्षा करेंगे और शीघ्र ही आपसे संपर्क करेंगे। जय माँ लटियाल भवानी।
                     </p>
@@ -147,58 +190,63 @@ const Contact = () => {
                 <form onSubmit={handleFormSubmit} className="space-y-4 font-mukta text-sm">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-maroon font-bold mb-1.5">आपका नाम *</label>
+                      <label htmlFor="contact-name" className="block text-maroon font-bold mb-1.5">आपका नाम *</label>
                       <input
+                        id="contact-name"
                         type="text"
                         name="name"
                         required
                         value={formState.name}
                         onChange={handleInputChange}
                         placeholder="नाम दर्ज करें"
-                        className="w-full border border-gold/20 rounded-lg px-3 py-2 bg-ivory/30 focus:outline-none focus:border-saffron"
+                        className="w-full border border-gold/20 rounded-lg px-3 py-2 bg-ivory/30 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-gold"
                       />
                     </div>
                     <div>
-                      <label className="block text-maroon font-bold mb-1.5">मोबाइल नंबर *</label>
+                      <label htmlFor="contact-phone" className="block text-maroon font-bold mb-1.5">मोबाइल नंबर *</label>
                       <input
+                        id="contact-phone"
                         type="tel"
                         name="phone"
                         required
                         value={formState.phone}
                         onChange={handleInputChange}
                         placeholder="मोबाइल नंबर दर्ज करें"
-                        className="w-full border border-gold/20 rounded-lg px-3 py-2 bg-ivory/30 focus:outline-none focus:border-saffron"
+                        className="w-full border border-gold/20 rounded-lg px-3 py-2 bg-ivory/30 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-gold"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-maroon font-bold mb-1.5">ईमेल (वैकल्पिक)</label>
+                    <label htmlFor="contact-email" className="block text-maroon font-bold mb-1.5">ईमेल (वैकल्पिक)</label>
                     <input
+                      id="contact-email"
                       type="email"
                       name="email"
                       value={formState.email}
                       onChange={handleInputChange}
                       placeholder="ईमेल दर्ज करें"
-                      className="w-full border border-gold/20 rounded-lg px-3 py-2 bg-ivory/30 focus:outline-none focus:border-saffron"
+                      className="w-full border border-gold/20 rounded-lg px-3 py-2 bg-ivory/30 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-gold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-maroon font-bold mb-1.5">संदेश/प्रार्थना</label>
+                    <label htmlFor="contact-message" className="block text-maroon font-bold mb-1.5">संदेश/प्रार्थना</label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       rows="4"
                       value={formState.message}
                       onChange={handleInputChange}
                       placeholder="अपना संदेश यहाँ लिखें"
-                      className="w-full border border-gold/20 rounded-lg px-3 py-2 bg-ivory/30 focus:outline-none focus:border-saffron resize-none"
+                      className="w-full border border-gold/20 rounded-lg px-3 py-2 bg-ivory/30 focus:outline-none focus:border-saffron resize-none focus:ring-2 focus:ring-gold"
                     ></textarea>
                   </div>
 
                   <button
                     type="submit"
-                    className="btn-gold-glow px-6 py-2.5 bg-maroon-dark text-white rounded-lg font-bold shadow-md hover:bg-maroon transition-all"
+                    aria-label="संदेश जमा करें"
+                    className="btn-gold-glow px-6 py-2.5 bg-maroon-dark text-white rounded-lg font-bold shadow-md hover:bg-maroon transition-all focus:outline-none focus:ring-2 focus:ring-gold"
                   >
                     संदेश भेजें
                   </button>
@@ -217,9 +265,9 @@ const Contact = () => {
               <div className="relative z-10 space-y-6">
                 <div className="flex items-center gap-3">
                   <HeartHandshake className="w-8 h-8 text-gold-light shrink-0" />
-                  <h3 className="font-tiro text-2xl font-bold text-gold-light">
+                  <h2 className="font-tiro text-2xl font-bold text-gold-light">
                     {contactInfo.donation.title}
-                  </h3>
+                  </h2>
                 </div>
                 <div className="w-16 h-0.5 bg-saffron"></div>
 
@@ -262,6 +310,9 @@ const Contact = () => {
                     <img
                       src={getAssetUrl(contactInfo.donation.qrPlaceholder)}
                       alt="Donation UPI QR Code"
+                      loading="lazy"
+                      width="160"
+                      height="160"
                       className="w-full h-full object-contain"
                     />
                   </div>

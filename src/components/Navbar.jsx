@@ -101,8 +101,10 @@ const Navbar = () => {
             
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gold hover:text-white hover:bg-white/10 focus:outline-none transition-colors border border-gold/30"
+              className="inline-flex items-center justify-center p-2 rounded-md text-gold hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-gold transition-colors border border-gold/30"
               aria-label="मुख्य मेनु खोले"
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation-drawer"
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -113,18 +115,20 @@ const Navbar = () => {
 
       {/* Mobile Drawer Menu (Radha Keli Kunj Style) */}
       <div
+        id="mobile-navigation-drawer"
         className={`lg:hidden fixed inset-y-0 right-0 max-w-xs w-full bg-navy-dark border-l-2 border-gold shadow-2xl z-50 transform transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="flex items-center justify-between p-4 bg-navy border-b border-gold/30">
           <div className="flex items-center gap-2">
-            <img src={logoSrc} alt="Logo" className="w-8 h-8 rounded-full border border-gold" />
+            <img src={logoSrc} alt="Shri Latiyal Mata Mandir Logo" className="w-8 h-8 rounded-full border border-gold" />
             <span className="font-tiro font-bold text-gold text-base">लटियाल माता मंदिर</span>
           </div>
           <button
             onClick={() => setIsOpen(false)}
-            className="p-1.5 rounded-md text-gold hover:text-white focus:outline-none"
+            aria-label="नेविगेशन बंद करें"
+            className="p-1.5 rounded-md text-gold hover:text-white focus:outline-none focus:ring-2 focus:ring-gold"
           >
             <X className="h-6 w-6" />
           </button>
