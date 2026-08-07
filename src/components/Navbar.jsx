@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Search, ChevronDown } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import TempleBell from './TempleBell';
 import { getAssetUrl } from '../utils/assetPath';
 
@@ -36,7 +36,7 @@ const Navbar = () => {
     { name: 'आरती समय', path: '/aarti' },
     { name: 'फोटो गैलरी', path: '/gallery/photos' },
     { name: 'वीडियो गैलरी', path: '/gallery/videos' },
-    { name: 'आरती एवं शक्ति भक्ति पाठ', path: '/gallery/documents' },
+    { name: 'आरती व पाठ (PDF)', path: '/gallery/documents' },
     { name: 'समाचार एवं आयोजन', path: '/events' },
     { name: 'न्यास समिति', path: '/committee' },
     { name: 'संपर्क करें', path: '/contact' },
@@ -48,37 +48,37 @@ const Navbar = () => {
         scrolled ? 'py-1.5 shadow-2xl' : 'py-2.5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[98%] 2xl:max-w-7xl mx-auto px-2 sm:px-4 lg:px-6">
         <div className="flex items-center justify-between h-16">
           
-          {/* Logo & Brand Details (Radha Keli Kunj Style) */}
-          <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <div className="relative w-12 h-12 md:w-14 md:h-14 bg-white/10 rounded-full p-0.5 border-2 border-gold group-hover:scale-105 transition-transform duration-300 shadow-md">
+          {/* Logo & Brand Details */}
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
+            <div className="relative w-10 h-10 md:w-13 md:h-13 bg-white/10 rounded-full p-0.5 border-2 border-gold group-hover:scale-105 transition-transform duration-300 shadow-md">
               <img
                 src={logoSrc}
                 alt="Shri Latiyal Mata Mandir Logo"
                 className="w-full h-full object-contain rounded-full"
               />
             </div>
-            <div className="flex flex-col text-left">
-              <span className="font-tiro text-lg md:text-2xl font-bold text-gold-bright group-hover:text-white transition-colors tracking-wide drop-shadow-sm">
+            <div className="flex flex-col text-left whitespace-nowrap">
+              <span className="font-tiro text-base md:text-xl xl:text-2xl font-bold text-gold-bright group-hover:text-white transition-colors tracking-wide drop-shadow-sm">
                 श्री लटियाल माता मंदिर
               </span>
-              <span className="font-mukta text-xs text-sandstone font-medium tracking-wider">
+              <span className="font-mukta text-[10px] md:text-xs text-sandstone font-medium tracking-wider">
                 फलोदी, राजस्थान (भारत)
               </span>
             </div>
           </Link>
 
-          {/* Desktop Links */}
-          <div className="hidden lg:flex items-center space-x-1 xl:space-x-1.5">
+          {/* Desktop Links - Always Single Line */}
+          <div className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 overflow-hidden">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-2.5 xl:px-3 py-1.5 rounded text-sm font-medium font-mukta transition-all duration-200 ${
+                  className={`px-2 xl:px-3 py-1.5 rounded text-xs xl:text-sm font-medium font-mukta whitespace-nowrap transition-all duration-200 ${
                     isActive
                       ? 'bg-gold text-navy-dark font-bold shadow-sm'
                       : 'text-ivory/90 hover:text-gold hover:bg-white/10'
@@ -90,14 +90,14 @@ const Navbar = () => {
             })}
             
             {/* Ringing Temple Bell Action Button */}
-            <div className="ml-2 pl-2 border-l border-gold/40 flex items-center">
-              <TempleBell className="w-9 h-9 hover:scale-110 transition-transform duration-200" />
+            <div className="ml-1 pl-1 border-l border-gold/40 flex items-center shrink-0">
+              <TempleBell className="w-8 h-8 xl:w-9 xl:h-9 hover:scale-110 transition-transform duration-200" />
             </div>
           </div>
 
           {/* Mobile Menu Button & Bell */}
-          <div className="lg:hidden flex items-center gap-2">
-            <TempleBell className="w-9 h-9" />
+          <div className="lg:hidden flex items-center gap-2 shrink-0">
+            <TempleBell className="w-8 h-8" />
             
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -113,7 +113,7 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu (Radha Keli Kunj Style) */}
+      {/* Mobile Drawer Menu */}
       <div
         id="mobile-navigation-drawer"
         className={`lg:hidden fixed inset-y-0 right-0 max-w-xs w-full bg-navy-dark border-l-2 border-gold shadow-2xl z-50 transform transition-transform duration-300 ease-in-out ${
@@ -123,7 +123,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between p-4 bg-navy border-b border-gold/30">
           <div className="flex items-center gap-2">
             <img src={logoSrc} alt="Shri Latiyal Mata Mandir Logo" className="w-8 h-8 rounded-full border border-gold" />
-            <span className="font-tiro font-bold text-gold text-base">लटियाल माता मंदिर</span>
+            <span className="font-tiro font-bold text-gold text-base whitespace-nowrap">लटियाल माता मंदिर</span>
           </div>
           <button
             onClick={() => setIsOpen(false)}
@@ -141,7 +141,7 @@ const Navbar = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`block px-3 py-2.5 rounded-md text-base font-medium font-mukta border-b border-gold/10 transition-all ${
+                className={`block px-3 py-2.5 rounded-md text-base font-medium font-mukta border-b border-gold/10 whitespace-nowrap transition-all ${
                   isActive
                     ? 'bg-gold text-navy-dark font-bold pl-4 border-l-4 border-l-navy-header'
                     : 'text-ivory hover:bg-white/10 hover:text-gold'
@@ -158,4 +158,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
