@@ -69,6 +69,11 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/gallery/documents" className="text-ivory/90 hover:text-gold-bright transition-colors flex items-center justify-center md:justify-start gap-2 py-0.5">
+                  <Compass className="w-3.5 h-3.5 text-saffron shrink-0" /> आरती एवं शक्ति भक्ति पाठ (PDF)
+                </Link>
+              </li>
+              <li>
                 <Link to="/events" className="text-ivory/90 hover:text-gold-bright transition-colors flex items-center justify-center md:justify-start gap-2 py-0.5">
                   <Compass className="w-3.5 h-3.5 text-saffron shrink-0" /> उत्सव एवं आगामी कार्यक्रम
                 </Link>

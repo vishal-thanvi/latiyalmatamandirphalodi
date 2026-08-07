@@ -153,7 +153,7 @@ const Gallery = () => {
               }`}
             >
               <FileText className="w-4 h-4 text-saffron" />
-              दस्तावेज़ (Documents)
+              आरती एवं शक्ति भक्ति पाठ एवं अन्य पीडीएफ
             </Link>
           </div>
         </div>

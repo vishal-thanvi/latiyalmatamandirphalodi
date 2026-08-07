@@ -36,7 +36,7 @@ const Navbar = () => {
     { name: 'आरती समय', path: '/aarti' },
     { name: 'फोटो गैलरी', path: '/gallery/photos' },
     { name: 'वीडियो गैलरी', path: '/gallery/videos' },
-    { name: 'दस्तावेज़', path: '/gallery/documents' },
+    { name: 'आरती एवं शक्ति भक्ति पाठ', path: '/gallery/documents' },
     { name: 'समाचार एवं आयोजन', path: '/events' },
     { name: 'न्यास समिति', path: '/committee' },
     { name: 'संपर्क करें', path: '/contact' },
