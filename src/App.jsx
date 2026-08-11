@@ -50,7 +50,7 @@ const Loader = () => (
   <div className="flex flex-col items-center justify-center min-h-screen bg-ivory">
     <Diya className="w-16 h-16 animate-pulse" />
     <span className="mt-4 font-tiro text-lg text-maroon font-bold animate-pulse">
-      ॥ जय माँ लटियाल ॥
+      ॥ जय श्री माँ लटियाल ॥
     </span>
   </div>
 );
